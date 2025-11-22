@@ -32,27 +32,27 @@ local mocha = {
 local colorscheme = {
    foreground = mocha.text,
    background = mocha.base,
-   cursor_bg = mocha.rosewater,
-   cursor_border = mocha.rosewater,
+   cursor_bg = '#fab387',
+   cursor_border = '#fab387',
    cursor_fg = mocha.crust,
    selection_bg = mocha.surface2,
    selection_fg = mocha.text,
    ansi = {
-      '#0C0C0C', -- black
-      '#C50F1F', -- red
+      '#585b70', -- black (visible against dark background)
+      '#89dceb', -- red (light blue for dropdown)
       '#13A10E', -- green
-      '#C19C00', -- yellow
-      '#0037DA', -- blue
+      '#fab387', -- orange (bright for text visibility)
+      '#89b4fa', -- blue (bright for visibility)
       '#881798', -- magenta/purple
       '#3A96DD', -- cyan
-      '#CCCCCC', -- white
+      '#cdd6f4', -- white (lighter for better contrast)
    },
    brights = {
-      '#767676', -- black
+      '#585b70', -- bright black (visible gray)
       '#E74856', -- red
       '#16C60C', -- green
       '#F9F1A5', -- yellow
-      '#3B78FF', -- blue
+      '#89b4fa', -- blue (bright for visibility)
       '#B4009E', -- magenta/purple
       '#61D6D6', -- cyan
       '#F2F2F2', -- white
@@ -83,12 +83,18 @@ local colorscheme = {
    },
    visual_bell = mocha.red,
    indexed = {
-      [16] = mocha.peach,
+      [16] = '#1e1e2e',  -- dark instead of peach
       [17] = mocha.rosewater,
    },
    scrollbar_thumb = mocha.surface2,
    split = mocha.overlay0,
    compose_cursor = mocha.flamingo,
+   
+   -- Copy mode highlight colors for better dropdown visibility
+   copy_mode_active_highlight_bg = { Color = '#1e1e2e' },
+   copy_mode_active_highlight_fg = { Color = '#cdd6f4' },
+   copy_mode_inactive_highlight_bg = { Color = '#313244' },
+   copy_mode_inactive_highlight_fg = { Color = '#bac2de' },
 }
 
 return colorscheme

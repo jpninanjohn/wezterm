@@ -4,9 +4,12 @@ local colors = require('colors.custom')
 
 return {
    max_fps = 120,
-   front_end = 'WebGpu', ---@type 'WebGpu' | 'OpenGL' | 'Software'
-   webgpu_power_preference = 'HighPerformance',
-   webgpu_preferred_adapter = gpu_adapters:pick_best(),
+   front_end = 'OpenGL', ---@type 'WebGpu' | 'OpenGL' | 'Software'
+   -- webgpu_power_preference = 'HighPerformance',
+   -- webgpu_preferred_adapter = gpu_adapters:pick_best(),
+   
+   -- Force X11 for better scaling behavior
+   enable_wayland = false,
    -- webgpu_preferred_adapter = gpu_adapters:pick_manual('Dx12', 'IntegratedGpu'),
    -- webgpu_preferred_adapter = gpu_adapters:pick_manual('Gl', 'Other'),
    underline_thickness = '1.5pt',
@@ -17,6 +20,7 @@ return {
    cursor_blink_ease_out = 'EaseOut',
    default_cursor_style = 'BlinkingBlock',
    cursor_blink_rate = 650,
+   hide_mouse_cursor_when_typing = true,
 
    -- color scheme
    colors = colors,
@@ -60,9 +64,12 @@ return {
    --    brightness = 0.65,
    -- },
    inactive_pane_hsb = {
-      saturation = 1,
-      brightness = 1,
+      saturation = 0.5,
+      brightness = 0.5,
    },
+   
+   -- Pane borders
+   pane_focus_follows_mouse = false,
 
    visual_bell = {
       fade_in_function = 'EaseIn',

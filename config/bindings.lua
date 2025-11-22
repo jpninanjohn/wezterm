@@ -57,24 +57,52 @@ local keys = {
    { key = 'c',          mods = 'CTRL|SHIFT',  action = act.CopyTo('Clipboard') },
    { key = 'v',          mods = 'CTRL|SHIFT',  action = act.PasteFrom('Clipboard') },
 
+   -- find --
+   { key = 'f',          mods = 'CTRL|SHIFT',  action = act.Search({ CaseInSensitiveString = '' }) },
+
+   -- newline --
+   { key = 'Enter',      mods = 'SHIFT',       action = act.SendString '\r\n' },
+
+   -- font zoom --
+   { key = '=',          mods = 'CTRL',        action = act.IncreaseFontSize },
+   { key = '+',          mods = 'CTRL',        action = act.IncreaseFontSize },
+   { key = '+',          mods = 'CTRL|SHIFT',  action = act.IncreaseFontSize },
+   { key = '-',          mods = 'CTRL',        action = act.DecreaseFontSize },
+   { key = '0',          mods = 'CTRL',        action = act.ResetFontSize },
+
    -- tabs --
-   -- tabs: spawn+close
-   { key = 't',          mods = mod.SUPER,     action = act.SpawnTab('DefaultDomain') },
-   { key = 't',          mods = mod.SUPER_REV, action = act.SpawnTab({ DomainName = 'wsl:ubuntu-fish' }) },
-   { key = 'w',          mods = mod.SUPER_REV, action = act.CloseCurrentTab({ confirm = false }) },
+   -- tabs: spawn
+   { key = 't',          mods = 'CTRL|SHIFT',  action = act.SpawnTab('DefaultDomain') },
 
    -- tabs: navigation
-   { key = '[',          mods = mod.SUPER,     action = act.ActivateTabRelative(-1) },
-   { key = ']',          mods = mod.SUPER,     action = act.ActivateTabRelative(1) },
-   { key = '[',          mods = mod.SUPER_REV, action = act.MoveTabRelative(-1) },
-   { key = ']',          mods = mod.SUPER_REV, action = act.MoveTabRelative(1) },
+   { key = 'Tab',        mods = 'CTRL',        action = act.ActivateTabRelative(1) },
+   { key = 'Tab',        mods = 'CTRL|SHIFT',  action = act.ActivateTabRelative(-1) },
+   { key = '1',          mods = 'CTRL',        action = act.ActivateTab(0) },
+   { key = '2',          mods = 'CTRL',        action = act.ActivateTab(1) },
+   { key = '3',          mods = 'CTRL',        action = act.ActivateTab(2) },
+   { key = '4',          mods = 'CTRL',        action = act.ActivateTab(3) },
+   { key = '5',          mods = 'CTRL',        action = act.ActivateTab(4) },
+   { key = '9',          mods = 'CTRL',        action = act.ActivateTab(-1) },
 
    -- tab: title
    { key = '0',          mods = mod.SUPER,     action = act.EmitEvent('tabs.manual-update-tab-title') },
    { key = '0',          mods = mod.SUPER_REV, action = act.EmitEvent('tabs.reset-tab-title') },
 
+   -- tab: rename
+   { key = 'r',          mods = 'CTRL|SHIFT',  action = act.EmitEvent('tabs.manual-update-tab-title') },
+
    -- tab: hide tab-bar
    { key = '9',          mods = mod.SUPER,     action = act.EmitEvent('tabs.toggle-tab-bar'), },
+
+   -- tab: move tabs (alternative to mouse drag)
+   { key = 'LeftArrow',  mods = 'ALT|SHIFT',   action = act.MoveTabRelative(-1) },
+   { key = 'RightArrow', mods = 'ALT|SHIFT',   action = act.MoveTabRelative(1) },
+
+   -- text selection
+   { key = 'LeftArrow',  mods = 'SHIFT',       action = act.CopyMode('MoveLeft') },
+   { key = 'RightArrow', mods = 'SHIFT',       action = act.CopyMode('MoveRight') },
+   { key = 'UpArrow',    mods = 'SHIFT',       action = act.CopyMode('MoveUp') },
+   { key = 'DownArrow',  mods = 'SHIFT',       action = act.CopyMode('MoveDown') },
 
    -- window --
    -- window: spawn windows
@@ -165,25 +193,35 @@ local keys = {
    -- panes --
    -- panes: split panes
    {
-      key = [[\]],
-      mods = mod.SUPER,
-      action = act.SplitVertical({ domain = 'CurrentPaneDomain' }),
+      key = 'e',
+      mods = 'ALT',
+      action = act.SplitHorizontal({ domain = 'CurrentPaneDomain' }),
    },
    {
-      key = [[\]],
-      mods = mod.SUPER_REV,
-      action = act.SplitHorizontal({ domain = 'CurrentPaneDomain' }),
+      key = 'e',
+      mods = 'ALT|SHIFT',
+      action = act.SplitVertical({ domain = 'CurrentPaneDomain' }),
    },
 
    -- panes: zoom+close pane
    { key = 'Enter', mods = mod.SUPER,     action = act.TogglePaneZoomState },
-   { key = 'w',     mods = mod.SUPER,     action = act.CloseCurrentPane({ confirm = false }) },
+   { key = 'w',     mods = 'CTRL|SHIFT',  action = act.CloseCurrentPane({ confirm = false }) },
+   
+   -- panes: sync input toggle
+   { key = 'i',     mods = 'CTRL|ALT',    action = act.EmitEvent('toggle-sync-panes') },
+   
+   -- enable sync mode key table
+   { key = 's',     mods = 'LEADER',      action = act.ActivateKeyTable({ name = 'sync_mode', one_shot = false }) },
 
    -- panes: navigation
-   { key = 'k',     mods = mod.SUPER_REV, action = act.ActivatePaneDirection('Up') },
-   { key = 'j',     mods = mod.SUPER_REV, action = act.ActivatePaneDirection('Down') },
-   { key = 'h',     mods = mod.SUPER_REV, action = act.ActivatePaneDirection('Left') },
-   { key = 'l',     mods = mod.SUPER_REV, action = act.ActivatePaneDirection('Right') },
+   { key = 'UpArrow',    mods = 'ALT', action = act.ActivatePaneDirection('Up') },
+   { key = 'DownArrow',  mods = 'ALT', action = act.ActivatePaneDirection('Down') },
+   { key = 'LeftArrow',  mods = 'ALT', action = act.ActivatePaneDirection('Prev') },
+   { key = 'RightArrow', mods = 'ALT', action = act.ActivatePaneDirection('Next') },
+   
+   -- panes: rotation
+   { key = 'r', mods = 'ALT|SHIFT', action = act.RotatePanes 'Clockwise' },
+   { key = 'l', mods = 'ALT|SHIFT', action = act.RotatePanes 'CounterClockwise' },
    {
       key = 'p',
       mods = mod.SUPER_REV,
@@ -249,7 +287,7 @@ local mouse_bindings = {
 
 return {
    disable_default_key_bindings = true,
-   -- disable_default_mouse_bindings = true,
+   disable_default_mouse_bindings = false,
    leader = { key = 'Space', mods = mod.SUPER_REV },
    keys = keys,
    key_tables = key_tables,
