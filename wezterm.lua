@@ -2,7 +2,7 @@ local Config = require('config')
 
 require('utils.backdrops')
    -- :set_focus('#000000')
-   :set_images_dir(require('wezterm').config_dir .. '/backdrops/dota/')
+   :set_images_dir(require('wezterm').config_dir .. '/backdrops/ghostOfTsushima/')
    :set_images()
    :random()
 
